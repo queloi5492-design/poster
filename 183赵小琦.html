@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Poster - Xiaoqi Zhao</title>
+    <style>
+        /* 基础页面设置 */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #555; /* 浏览器预览时的深色背景 */
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1a1a1a;
+        }
+
+        /* 核心海报容器：采用经典的 4:3 学术海报纵横比 */
+        .poster-container {
+            background-color: #ffffff;
+            width: 1600px; 
+            aspect-ratio: 4 / 3; /* 参考海报的经典比例 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 40px 50px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* 顶部 Header：模仿参考海报的布局 */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #003366;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .institution-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #003366;
+        }
+        h1 {
+            color: #000000;
+            font-size: 2.8em;
+            margin: 10px 0;
+            line-height: 1.1;
+            font-weight: bold;
+        }
+        .authors {
+            font-size: 1.5em;
+            color: #222;
+            margin-bottom: 5px;
+        }
+        .supervisors {
+            font-size: 1.2em;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* 主体三栏排版 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            flex: 1;
+        }
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* 每个内容区块的样式 */
+        .section {
+            display: flex;
+            flex-direction: column;
+        }
+        /* 模仿参考海报的带编号和下划线的标题风格 */
+        h2 {
+            color: #003366;
+            font-size: 1.4em;
+            margin: 0 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #003366;
+            text-transform: capitalize;
+        }
+        p, li {
+            font-size: 1.15em;
+            line-height: 1.6;
+            margin: 0 0 12px 0;
+            text-align: justify;
+        }
+        ul {
+            padding-left: 25px;
+            margin-top: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* 突出显示的文本框 */
+        .highlight {
+            background-color: #f0f4f8;
+            padding: 15px;
+            border-left: 5px solid #003366;
+            margin: 10px 0 15px 0;
+            font-weight: bold;
+            color: #002244;
+            font-size: 1.1em;
+        }
+
+        /* 公式字体 */
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        /* 图片容器样式 */
+        .img-container {
+            text-align: center;
+            margin: 10px 0 20px 0;
+        }
+        .img-container img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+        }
+        .img-caption {
+            font-size: 1em;
+            color: #444;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+        .img-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .img-row .img-container {
+            flex: 1;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster-container">
+    <header>
+        <div class="header-top">
+            <div class="institution-text">Southampton Ocean Engineering Joint Institute</div>
+            <div class="institution-text">Harbin Engineering University</div>
+        </div>
+        <h1>Calculating the Acoustic Scattering Field of a Bottom Target based on Finite Element Method</h1>
+        <div class="authors">Xiaoqi Zhao (ID: 2021284101) | Underwater Acoustic Engineering</div>
+        <div class="supervisors">Supervisors: Prof. Shengqi Yu, Prof. Matthew Wright</div>
+    </header>
+
+    <div class="grid">
+        
+        <div class="column">
+            <div class="section">
+                <h2>1. Research Background & Significance</h2>
+                <p>Underwater acoustic scattering serves as the fundamental physical basis for underwater target detection, recognition, and acoustic sensing system design. In realistic marine environments, most targets lie near the seafloor or are buried in sediments.</p>
+                <ul>
+                    <li>The seafloor boundary breaks geometric symmetry, introducing intense coupled resonances and multipath interference.</li>
+                    <li>Slight shifts in grazing angles trigger unpredictable drifts in resonance peaks, severely disrupting baseline detection algorithms.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>2. Mathematical Methodology</h2>
+                <p>To overcome the massive computational bottlenecks of full 3D Finite Element Method (FEM) meshes, a high-efficiency dimensionality reduction framework was established:</p>
+                <ul>
+                    <li><strong>2D Axisymmetric Formulation:</strong> Exploits rotational symmetry by expanding physical fields into an Azimuthal Fourier Series. The full 3D problem is reduced to a 2D plane: <span class="math">p<sub>s,total</sub> = &sum;p<sub>s,m</sub></span>.</li>
+                    <li><strong>Governing Equations:</strong> Solves the Helmholtz equation <span class="math">&nabla;<sup>2</sup>p<sub>tot</sub> + k<sub>f</sub><sup>2</sup>p<sub>tot</sub> = 0</span> in fluid coupled with Navier-Cauchy elastodynamic equations in solid targets.</li>
+                    <li><strong>Fluid-Structure Interaction:</strong> Strictly enforces continuity of normal displacement and stress tensors across the fluid-solid interfaces.</li>
+                    <li><strong>Domain Truncation:</strong> Uses a Perfectly Matched Layer (PML) to absorb outgoing waves without artificial reflections.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>3. Acoustic Color & Resonance Mechanisms</h2>
+                <p>Advanced dual-component visualization was used to study near-field target-sediment interactions:</p>
+                <ul>
+                    <li><strong>Phase Evolution:</strong> The imaginary component of the scattered field revealed significant phase delays and highly localized resonance zones within the wedge-shaped gap between the target and sediment.</li>
+                    <li><strong>Creeping Waves:</strong> The sediment dynamically loads the elastic shell, modifying structural vibrations and generating non-propagating trapped energy.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="section">
+                <h2>4. Numerical Framework Validation</h2>
+                <div class="highlight">
+                    Dimensionality Reduction Success: The spatial acoustic pressure distribution reconstructed from the 2D axisymmetric model aligns perfectly with the 3D model (relative error ~2.5%).
+                </div>
+                
+                <p><strong>Phase I: Free-Field Validation</strong><br>
+                Target Strength (TS) simulations for rigid and elastic spheres were benchmarked against classical Normal Mode Series (NMS) analytical solutions by Faran (1951), achieving near-perfect alignment.</p>
+                
+                <div class="img-row">
+                    <div class="img-container">
+                        <img src="Rigid_Sphere_Perfect_Fit.png" alt="Rigid Sphere">
+                        <div class="img-caption">Fig 1: TS of a free-field rigid sphere</div>
+                    </div>
+                    <div class="img-container">
+                        <img src="Elastic_Sphere_Perfect_Fit.png" alt="Elastic Sphere">
+                        <div class="img-caption">Fig 2: TS of a free-field elastic sphere</div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 10px;"><strong>Phase II: Bounded Environment Verification</strong><br>
+                The backscattering TS of a sunken target (placed at a distance <span class="math">d = 0.5m</span> from the interface) captured complex interference ripples exactly as predicted by Green's function theory, with a peak-to-peak error strictly below 0.57 dB.</p>
+                
+                <div class="img-container">
+                    <img src="解析解对比.png" alt="Analytical vs Numerical">
+                    <div class="img-caption">Fig 3: Analytical Solution vs. Sunken Target FEM Model</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="section">
+                <h2>5. Parametric Analysis Results</h2>
+                <p>Simulations evaluated distinct sediment types and incident trajectories to analyze environmental modulation on scattering patterns.</p>
+                
+                <p><strong>(1) Impact of Geo-Acoustic Impedance</strong><br>
+                Transitioning from soft Clayey Silt to Medium Sand drastically increases acoustic impedance.</p>
+                <div class="img-container" style="margin-top: 5px;">
+                    <img src="底质TS1.png" alt="Sediment Comparison">
+                    <div class="img-caption">Fig 4: TS curves modulation by different sediment types</div>
+                </div>
+                <p>Higher density sediments act as strong secondary scattering sources, causing high-contrast constructive/destructive interference fringes and deep pressure nulls.</p>
+
+                <p style="margin-top: 20px;"><strong>(2) Grazing Angle Dynamics</strong></p>
+                <div class="img-container" style="margin-top: 5px;">
+                    <img src="掠射角TS.png" alt="Grazing Angles">
+                    <div class="img-caption">Fig 5: TS spectra fluctuations across shifting grazing angles</div>
+                </div>
+                <p>Expanding the incident elevation trajectory (from 10&deg; to 45&deg;) naturally boosts the overall TS magnitude and triggers a noticeable frequency shift across interference nulls (Lloyd's Mirror Effect).</p>
+            </div>
+
+            <div class="section">
+                <h2>6. Conclusions & Future Outlook</h2>
+                <p><strong>Core Findings:</strong> The 2D Axisymmetric FEM approach provides top-tier precision and exceptional computational efficiency. The seafloor interface fundamentally reshapes TS signatures, completely masking intrinsic structural resonances through multipath interference.</p>
+                <p><strong>Future Work:</strong></p>
+                <ul>
+                    <li>Integrate stochastic roughness algorithms (e.g., Monte Carlo) for non-flat seabeds.</li>
+                    <li>Transition to fully coupled poroelastic sediment models (Biot's theory).</li>
+                    <li>Develop 3D hybrid modeling for partially buried asymmetric targets.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
